@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>איפה נכון לי לעמוד? · מנהיגות מצבית</title>
+<style>
+  :root{--ink:#13233a;--body:#3b4759;--muted:#6a7686;--line:#dfe6ef;--bg:#f4f7fb;--accent:#1b4f8a;--accent2:#e8f1fb;--warn:#b4551f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 "Assistant","Rubik",-apple-system,"Segoe UI",Arial,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+  .back{display:inline-block;margin-bottom:14px;font-size:13px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--accent)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 28px 34px}
+  .eyebrow{font-size:13px;color:var(--muted);margin:0 0 8px}
+  h1{font-size:29px;line-height:1.2;color:var(--ink);margin:0 0 6px}
+  .tag{font-size:14px;color:var(--accent);font-weight:600;margin:0 0 14px}
+  .lead{margin:0 0 6px}
+  h2{font-size:19px;color:var(--ink);margin:30px 0 6px}
+  h3{font-size:16px;color:var(--ink);margin:22px 0 4px}
+  .hint{font-size:14px;color:var(--muted);margin:0 0 10px}
+  label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin:12px 0 5px}
+  input[type=text],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:#fdfefe}
+  input[type=text]:focus,textarea:focus{outline:2px solid #cfe0f4;border-color:#b9d1ec}
+  .choices{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:6px}
+  .choice{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:12px 13px;cursor:pointer;background:#fdfefe;font-size:15px}
+  .choice:hover{border-color:#b9d1ec;background:#f7fbff}
+  .choice input{accent-color:var(--accent);width:17px;height:17px;margin:0}
+  .result{margin-top:18px;border:1px solid #c9dcf2;background:var(--accent2);border-radius:14px;padding:18px 18px 6px}
+  .result .none{color:var(--muted);font-size:15px;margin:0 0 10px}
+  .result .name{font-size:20px;color:var(--ink);font-weight:700;margin:0 0 2px}
+  .result .en{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  .result .quote{font-size:16px;color:var(--ink);margin:0 0 8px}
+  .result p.why{margin:0 0 12px}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;background:#fff}
+  th,td{border:1px solid var(--line);padding:10px;text-align:right;vertical-align:middle}
+  thead th{background:#f2f6fb;color:var(--ink);font-size:13px}
+  td.cell{transition:background .15s}
+  td.cell.on{background:#d9e8fa;box-shadow:inset 0 0 0 2px var(--accent)}
+  td .he{display:block;font-weight:700;color:var(--ink);font-size:15px}
+  td .en2{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em}
+  td .q{display:block;font-size:13px;color:var(--body);margin-top:3px}
+  .rowh{background:#f7f9fc;font-weight:600;color:var(--ink);font-size:13px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:hover{filter:brightness(.98)}
+  .note{font-size:13px;color:var(--muted);margin-top:18px}
+  @media (max-width:560px){.choices{grid-template-columns:1fr}.card{padding:24px 18px 28px}h1{font-size:24px}}
+  @media print{body{background:#fff}.back,.actions{display:none}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">→ חזרה לתיק העבודות</a>
+  <main class="card">
+    <p class="eyebrow">סדנה למנהלי מרחבים · מנהיגות מצבית</p>
+    <h1>איפה נכון לי לעמוד?</h1>
+    <p class="tag">קרוב | רחוק | ומה שביניהם</p>
+    <p class="lead">רושמים כינוי של מדריך או מדריכה מהצוות ומשימה אחת, ומסמנים שתי בחירות. זה מספיק כדי לראות כמה ליווי כדאי לתת.</p>
+
+    <h2>על מי ועל מה חושבים?</h2>
+    <p class="hint">בוחרים מדריך או מדריכה אחד או אחת מהצוות ומשימה אחת אמיתית. מספיק כינוי או ראשי תיבות, בלי שם מלא. אפשר גם לדלג ולסמן ישר את הבחירות.</p>
+    <label for="guide">מדריך או מדריכה</label>
+    <input id="guide" type="text" placeholder="כינוי או ראשי תיבות" autocomplete="off">
+    <label for="task">המשימה</label>
+    <input id="task" type="text" placeholder="המשימה שעליה אנחנו חושבים" autocomplete="off">
+
+    <h2>מה המצב בשטח?</h2>
+    <p class="hint">לא נותנים ליווי לפי הוותק הכללי. מסתכלים על הניסיון במשימה הזאת ועל מה שעלול לקרות אם תהיה טעות.</p>
+
+    <h3>1. כמה ניסיון יש במשימה הזאת?</h3>
+    <p class="hint">עונים לפי המדריך או המדריכה שבחרתם.</p>
+    <div class="choices">
+      <label class="choice"><input type="radio" name="exp" value="low"> מעט ניסיון במשימה</label>
+      <label class="choice"><input type="radio" name="exp" value="high"> יש ניסיון במשימה</label>
+    </div>
+
+    <h3>2. מה יקרה אם תהיה טעות?</h3>
+    <p class="hint">האם קל לתקן, או שתהיה פגיעה של ממש?</p>
+    <div class="choices">
+      <label class="choice"><input type="radio" name="risk" value="low"> אפשר לתקן בקלות</label>
+      <label class="choice"><input type="radio" name="risk" value="high"> הטעות עלולה לפגוע</label>
+    </div>
+
+    <div class="result" id="result">
+      <p class="none">הגישה המתאימה תופיע כאן אחרי שתי הבחירות. לא צריך להקליד.</p>
+    </div>
+
+    <h2>טבלת המנהיגות המצבית</h2>
+    <p class="hint">מוצאים את נקודת המפגש בין הניסיון במשימה לבין הרגישות שלה. התא המתאים יסומן לפי הבחירות למעלה.</p>
+    <table>
+      <thead>
+        <tr><th>רגישות המשימה</th><th>מעט ניסיון</th><th>יש ניסיון</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="rowh">גבוהה</th>
+          <td class="cell" data-cell="low-high"><span class="he">הנחיה</span><span class="en2">Directing</span><span class="q">״אני מחליט ואתה מבצע״</span></td>
+          <td class="cell" data-cell="high-high"><span class="he">שיתוף</span><span class="en2">Partnering</span><span class="q">״נחליט ביחד״</span></td>
+        </tr>
+        <tr>
+          <th class="rowh">נמוכה</th>
+          <td class="cell" data-cell="low-low"><span class="he">חניכה</span><span class="en2">Coaching</span><span class="q">״בוא ננסה ביחד״</span></td>
+          <td class="cell" data-cell="high-low"><span class="he">האצלה</span><span class="en2">Delegating</span><span class="q">״שחרר לגמרי״</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>רוצה לסכם עם צעד אחד קדימה?</h3>
+    <p class="hint">שורה או שתיים על מה תעשה אחרת בשיחה הבאה עם המדריך או המדריכה.</p>
+    <textarea id="notes" rows="3" placeholder="הצעד שלי:"></textarea>
+    <div class="actions">
+      <button class="primary" id="print">הדפסה או שמירה כ-PDF</button>
+      <button id="clear">ניקוי הדף</button>
+    </div>
+    <p class="note">הבחירות וההערות לא נשלחות לשום מקום ולא נשמרות אחרי סגירה או רענון.</p>
+  </main>
+</div>
+<script>
+(function(){
+  var guides = {
+    'low-high': {he:'הנחיה', en:'Directing', quote:'״אני מחליט ואתה מבצע״', why:'כאן כדאי להיות צמוד: תגיד מה בדיוק עושים, איך ומתי, ותבדוק את זה אחרי כל שלב. הכיוון הוא שלך, והביטחון ייבנה מהצלחות קטנות.'},
+    'high-high': {he:'שיתוף', en:'Partnering', quote:'״נחליט ביחד״', why:'המדריך או המדריכה מכירים את המשימה, אבל טעות כאן עולה ביוקר. עובדים בשותפות: מסכמים ביחד את הצעדים, מחלקים אחריות, ונמצאים בקשר לפני נקודות ההחלטה.'},
+    'low-low': {he:'חניכה', en:'Coaching', quote:'״בוא ננסה ביחד״', why:'יש ניסיון מועט אבל יש מקום לטעות. שב על המשימה ביחד, תכננו אותה, ותן מקום לניסיון ראשון בסביבה בטוחה עם משוב מיד אחריו.'},
+    'high-low': {he:'האצלה', en:'Delegating', quote:'״שחרר לגמרי״', why:'יש ניסיון במשימה והטעות ניתנת לתיקון. אפשר לשחרר: מסכמים מה התוצאה הרצויה ומתי נפגשים, והמדריך או המדריכה מובילים.'}
+  };
+  var result = document.getElementById('result');
+  function current(){
+    var e = document.querySelector('input[name=exp]:checked');
+    var r = document.querySelector('input[name=risk]:checked');
+    if(!e || !r) return null;
+    return e.value + '-' + r.value;
+  }
+  function render(){
+    var key = current();
+    document.querySelectorAll('td.cell').forEach(function(td){
+      td.classList.toggle('on', !!key && td.dataset.cell === key);
+    });
+    if(!key){
+      result.innerHTML = '<p class="none">הגישה המתאימה תופיע כאן אחרי שתי הבחירות. לא צריך להקליד.</p>';
+      return;
+    }
+    var g = guides[key];
+    var guide = document.getElementById('guide').value.trim();
+    var task = document.getElementById('task').value.trim();
+    var who = guide ? ' עם ' + guide : '';
+    var what = task ? ' במשימה ״' + task + '״' : '';
+    result.innerHTML =
+      '<p class="name">' + g.he + '</p>' +
+      '<p class="en">' + g.en + '</p>' +
+      '<p class="quote">' + g.quote + '</p>' +
+      '<p class="why">' + g.why + '</p>' +
+      '<p class="why"><strong>בשבילכם' + who + what + ':</strong> זו נקודת הפתיחה לשיחה, לא תשובה סופית. השאלה הבאה בשיחה היא מה כבר נעשה ומה עוד חסר.</p>';
+  }
+  document.querySelectorAll('input[name=exp],input[name=risk]').forEach(function(i){ i.addEventListener('change', render); });
+  document.getElementById('guide').addEventListener('input', render);
+  document.getElementById('task').addEventListener('input', render);
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+  document.getElementById('clear').addEventListener('click', function(){
+    document.querySelectorAll('input[type=text],textarea').forEach(function(f){ f.value=''; });
+    document.querySelectorAll('input[type=radio]').forEach(function(r){ r.checked=false; });
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

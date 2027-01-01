@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סקירת השוני במרחב שלי · מניעת נשירה</title>
+<style>
+  :root{--ink:#13233a;--body:#3b4759;--muted:#6a7686;--line:#dfe6ef;--bg:#f4f7fb;--accent:#1b4f8a;--accent2:#e8f1fb}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 "Assistant","Rubik",-apple-system,"Segoe UI",Arial,sans-serif}
+  .wrap{max-width:780px;margin:0 auto;padding:22px 16px 60px}
+  .back{display:inline-block;margin-bottom:14px;font-size:13px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--accent)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 28px 34px}
+  .eyebrow{font-size:13px;color:var(--muted);margin:0 0 8px}
+  h1{font-size:29px;line-height:1.2;color:var(--ink);margin:0 0 10px}
+  .lead{margin:0}
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:34px 0 4px}
+  h3{font-size:19px;color:var(--ink);margin:0 0 4px}
+  .hint{font-size:14px;color:var(--muted);margin:0 0 12px}
+  label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin:12px 0 5px}
+  input[type=text],input[type=number],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:#fdfefe}
+  input:focus,textarea:focus{outline:2px solid #cfe0f4;border-color:#b9d1ec}
+  .num{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .calc{margin-top:10px;border:1px solid #c9dcf2;background:var(--accent2);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink)}
+  .calc strong{font-size:20px}
+  .calc span{display:block;font-size:13px;color:var(--muted);font-weight:400}
+  details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fdfefe}
+  details[open]{background:#fff;border-color:#c9dcf2}
+  summary{cursor:pointer;padding:13px 15px;font-weight:700;color:var(--ink);list-style:none;display:flex;gap:10px;align-items:baseline}
+  summary::-webkit-details-marker{display:none}
+  summary .n{color:var(--accent);font-size:14px}
+  summary .sub{font-weight:400;color:var(--muted);font-size:13px}
+  .body{padding:0 15px 16px}
+  .body label{font-weight:600;font-size:14px;margin-top:10px}
+  .progress{font-size:14px;color:var(--muted);margin:0 0 10px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  button{font:inherit;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .note{font-size:13px;color:var(--muted);margin-top:18px}
+  @media (max-width:560px){.num,.who{grid-template-columns:1fr}.card{padding:24px 18px 28px}h1{font-size:24px}}
+  @media print{body{background:#fff}.back,.actions,summary .n{display:none}.card{border:0;padding:0}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">→ חזרה לתיק העבודות</a>
+  <main class="card">
+    <p class="eyebrow">נספח למפגש</p>
+    <h1>סקירת השוני במרחב שלי</h1>
+    <p class="lead">לכל מרחב בניצנים אופי משלו. הדף הזה עוזר לחבר בין המספרים לבין מה שמיוחד במרחב שלך, ולבחור פעולה שמתאימה לו, כדי למנוע נשירה.</p>
+
+    <div class="who">
+      <div>
+        <label for="mgr">שם המנהל או המנהלת</label>
+        <input id="mgr" type="text" autocomplete="off">
+      </div>
+      <div>
+        <label for="region">שם המרחב</label>
+        <input id="region" type="text" autocomplete="off">
+      </div>
+    </div>
+
+    <h2>01 · המספרים</h2>
+    <h3>המספרים של המרחב שלי</h3>
+    <div class="num">
+      <div>
+        <label for="started">כמה חניכות.ים התחילו את השנה במרחב?</label>
+        <input id="started" type="number" min="0" inputmode="numeric">
+      </div>
+      <div>
+        <label for="left">כמה חניכות.ים עזבו?</label>
+        <input id="left" type="number" min="0" inputmode="numeric">
+      </div>
+    </div>
+    <div class="calc" id="calcOpen">נשירה גלויה: <strong>—</strong><span>עוזבים לחלק לאלה שהתחילו, כפול 100</span></div>
+
+    <div class="num" style="margin-top:18px">
+      <div>
+        <label for="fading">כמה חניכות.ים נוכחים בפחות מ-60% מהמפגשים?</label>
+        <input id="fading" type="number" min="0" inputmode="numeric">
+      </div>
+      <div>
+        <div class="calc" id="calcHidden" style="margin-top:0">נשירה סמויה: <strong>—</strong><span>מתוך הפעילים היום</span></div>
+      </div>
+    </div>
+
+    <div class="num" style="margin-top:18px">
+      <div>
+        <label for="hotspot">הקבוצה או היישוב עם אחוז הנשירה הכי גבוה במרחב שלי</label>
+        <input id="hotspot" type="text" autocomplete="off">
+      </div>
+      <div>
+        <label for="hotspotPct">% נשירה</label>
+        <input id="hotspotPct" type="number" min="0" max="100" inputmode="numeric">
+      </div>
+    </div>
+
+    <h2>02 · הטבלה</h2>
+    <h3>במה המרחב שלי שונה</h3>
+    <p class="progress" id="progress">פתחו כל ציר וענו על שלוש השאלות. הושלמו 0 מתוך 6.</p>
+
+    <details>
+      <summary><span class="n">1</span><span>מרחקים והסעות</span> <span class="sub">מרחקים, יישובים רחוקים, הסעות</span></summary>
+      <div class="body">
+        <label>במה המרחב שלי שונה משאר המרחבים?</label><textarea rows="2"></textarea>
+        <label>איך ההבדל הזה יוצר סיכון לנשירה?</label><textarea rows="2"></textarea>
+        <label>מה אעשה בנושא הזה?</label><textarea rows="2"></textarea>
+      </div>
+    </details>
+    <details>
+      <summary><span class="n">2</span><span>רקע ומוכנות טכנולוגית</span> <span class="sub">חניכות.ים עם ניסיון בטכנולוגיה וכאלה בלי, פערים בתוך הכיתה</span></summary>
+      <div class="body">
+        <label>במה המרחב שלי שונה משאר המרחבים?</label><textarea rows="2"></textarea>
+        <label>איך ההבדל הזה יוצר סיכון לנשירה?</label><textarea rows="2"></textarea>
+        <label>מה אעשה בנושא הזה?</label><textarea rows="2"></textarea>
+      </div>
+    </details>
+    <details>
+      <summary><span class="n">3</span><span>בית הספר</span> <span class="sub">עומס מבחנים ובגרויות, שיתוף פעולה עם בית הספר</span></summary>
+      <div class="body">
+        <label>במה המרחב שלי שונה משאר המרחבים?</label><textarea rows="2"></textarea>
+        <label>איך ההבדל הזה יוצר סיכון לנשירה?</label><textarea rows="2"></textarea>
+        <label>מה אעשה בנושא הזה?</label><textarea rows="2"></textarea>
+      </div>
+    </details>
+    <details>
+      <summary><span class="n">4</span><span>בית ומשפחה</span> <span class="sub">תמיכה מההורים, עבודה או אחריות בבית, שפה</span></summary>
+      <div class="body">
+        <label>במה המרחב שלי שונה משאר המרחבים?</label><textarea rows="2"></textarea>
+        <label>איך ההבדל הזה יוצר סיכון לנשירה?</label><textarea rows="2"></textarea>
+        <label>מה אעשה בנושא הזה?</label><textarea rows="2"></textarea>
+      </div>
+    </details>
+    <details>
+      <summary><span class="n">5</span><span>צוות ההדרכה</span> <span class="sub">ותק וניסיון של המדריכים והמדריכות, החלפות בצוות, קשר עם הקבוצה</span></summary>
+      <div class="body">
+        <label>במה המרחב שלי שונה משאר המרחבים?</label><textarea rows="2"></textarea>
+        <label>איך ההבדל הזה יוצר סיכון לנשירה?</label><textarea rows="2"></textarea>
+        <label>מה אעשה בנושא הזה?</label><textarea rows="2"></textarea>
+      </div>
+    </details>
+    <details>
+      <summary><span class="n">6</span><span>משהו אחר</span> <span class="sub">עוד דבר שמאפיין את המרחב שלכם ולא חשבנו עליו מראש</span></summary>
+      <div class="body">
+        <label>במה המרחב שלי שונה משאר המרחבים?</label><textarea rows="2"></textarea>
+        <label>איך ההבדל הזה יוצר סיכון לנשירה?</label><textarea rows="2"></textarea>
+        <label>מה אעשה בנושא הזה?</label><textarea rows="2"></textarea>
+      </div>
+    </details>
+
+    <h2>03 · הפעולה</h2>
+    <h3>מה אני עושה עכשיו</h3>
+    <label for="weak">הנקודה הכי חלשה שמצאתי</label>
+    <textarea id="weak" rows="2" placeholder="איפה הכי הרבה חניכות.ים עוזבים או נעלמים?"></textarea>
+    <label for="step">הצעד הראשון שלי השבוע</label>
+    <textarea id="step" rows="2" placeholder="מול מדריך או מדריכה, קבוצה או בית הספר. מי עושה מה, ומתי?"></textarea>
+    <label for="how">איך אדע שזה עבד</label>
+    <textarea id="how" rows="2" placeholder="שאלו את עצמכם: איך אדע שהצעד הזה עבד?"></textarea>
+
+    <div class="actions">
+      <button class="primary" id="print">הדפסה או שמירה כ-PDF</button>
+      <button id="copy">העתקת כל התשובות</button>
+      <button id="clear">ניקוי הדף</button>
+    </div>
+    <p class="note" id="note">התשובות לא נשלחות לשום מקום. אפשר להדפיס או להעתיק אותן לפני שסוגרים את הדף.</p>
+  </main>
+</div>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function n(v){ var x = parseFloat(v); return isFinite(x) ? x : null; }
+  function pct(a, b){ if(a === null || b === null || b <= 0) return null; return Math.round(a / b * 1000) / 10; }
+  function fmt(p){ return p === null ? '—' : p + '%'; }
+
+  function recalc(){
+    var started = n($('started').value), left = n($('left').value), fading = n($('fading').value);
+    $('calcOpen').innerHTML = 'נשירה גלויה: <strong>' + fmt(pct(left, started)) + '</strong><span>עוזבים לחלק לאלה שהתחילו, כפול 100</span>';
+    var active = (started !== null && left !== null) ? Math.max(started - left, 0) : null;
+    $('calcHidden').innerHTML = 'נשירה סמויה: <strong>' + fmt(pct(fading, active)) + '</strong><span>מתוך הפעילים היום</span>';
+    updateProgress();
+  }
+
+  function updateProgress(){
+    var done = 0;
+    document.querySelectorAll('details').forEach(function(d){
+      var filled = Array.prototype.every.call(d.querySelectorAll('textarea'), function(t){ return t.value.trim() !== ''; });
+      if(filled) done++;
+    });
+    $('progress').textContent = 'פתחו כל ציר וענו על שלוש השאלות. הושלמו ' + done + ' מתוך 6.';
+  }
+
+  function allAnswers(){
+    var lines = [];
+    lines.push('סקירת השוני במרחב שלי');
+    if($('mgr').value.trim()) lines.push('מנהל/ת: ' + $('mgr').value.trim());
+    if($('region').value.trim()) lines.push('מרחב: ' + $('region').value.trim());
+    lines.push('');
+    lines.push('01 · המספרים');
+    lines.push('התחילו: ' + ($('started').value || '—') + ' | עזבו: ' + ($('left').value || '—') + ' | נשירה גלויה: ' + $('calcOpen').querySelector('strong').textContent);
+    lines.push('בפחות מ-60% נוכחות: ' + ($('fading').value || '—') + ' | נשירה סמויה: ' + $('calcHidden').querySelector('strong').textContent);
+    lines.push('הקבוצה או היישוב עם הנשירה הגבוהה: ' + ($('hotspot').value || '—') + ' (' + ($('hotspotPct').value || '—') + '%)');
+    lines.push('');
+    lines.push('02 · במה המרחב שלי שונה');
+    document.querySelectorAll('details').forEach(function(d, i){
+      var title = d.querySelector('summary span:nth-child(2)').textContent;
+      var ta = d.querySelectorAll('textarea');
+      var any = Array.prototype.some.call(ta, function(t){ return t.value.trim() !== ''; });
+      if(!any) return;
+      lines.push((i + 1) + '. ' + title);
+      lines.push('  במה שונה: ' + ta[0].value.trim());
+      lines.push('  סיכון לנשירה: ' + ta[1].value.trim());
+      lines.push('  מה אעשה: ' + ta[2].value.trim());
+    });
+    lines.push('');
+    lines.push('03 · הפעולה');
+    lines.push('הנקודה הכי חלשה: ' + $('weak').value.trim());
+    lines.push('הצעד הראשון השבוע: ' + $('step').value.trim());
+    lines.push('איך אדע שזה עבד: ' + $('how').value.trim());
+    return lines.join('\n');
+  }
+
+  $('started').addEventListener('input', recalc);
+  $('left').addEventListener('input', recalc);
+  $('fading').addEventListener('input', recalc);
+  document.querySelectorAll('details textarea').forEach(function(t){ t.addEventListener('input', updateProgress); });
+  $('print').addEventListener('click', function(){ window.print(); });
+  $('copy').addEventListener('click', function(){
+    var text = allAnswers();
+    var note = $('note');
+    function ok(){ note.textContent = 'כל התשובות הועתקו. אפשר להדביק אותן בכל מקום.'; }
+    function fail(){ note.textContent = 'ההעתקה לא עבדה בדפדפן הזה. אפשר לסמן את הטקסט ידנית או להדפיס.'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok, fail);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); ok(); }catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+  $('clear').addEventListener('click', function(){
+    document.querySelectorAll('input,textarea').forEach(function(f){ if(f.type !== 'button') f.value = ''; });
+    document.querySelectorAll('details').forEach(function(d){ d.open = false; });
+    recalc();
+    $('note').textContent = 'התשובות לא נשלחות לשום מקום. אפשר להדפיס או להעתיק אותן לפני שסוגרים את הדף.';
+  });
+  recalc();
+})();
+</script>
+</body>
+</html>

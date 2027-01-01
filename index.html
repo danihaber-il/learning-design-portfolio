@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Haber · Learning design portfolio</title>
+<meta name="description" content="Learning design portfolio of Daniel Haber: training programs, workshop plans, decks and interactive participant pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a1120; --ink-2:#111c31; --body:#3b4658; --muted:#6a7587;
+    --line:#e3e7ee; --line-2:#eef1f6; --bg:#f5f7fa; --card:#ffffff;
+    --accent:#2f6df6; --accent-soft:#eaf1ff; --dark-text:#e8eef8; --dark-muted:#93a1b8;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--body);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .shell{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  .top{position:sticky;top:0;z-index:20;background:rgba(245,247,250,.82);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--line)}
+  .top .shell{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
+  .top .who{font-weight:600;color:var(--ink);font-size:15px;letter-spacing:-.01em}
+  .top .who span{color:var(--muted);font-weight:400}
+  .top .meta{display:flex;gap:18px;font-size:13px;color:var(--muted)}
+  .top .meta a{text-decoration:none;border-bottom:1px solid transparent}
+  .top .meta a:hover{color:var(--ink);border-bottom-color:var(--line)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;margin:26px 0 0;border-radius:22px;background:
+      radial-gradient(900px 420px at 88% -10%, rgba(47,109,246,.38), transparent 62%),
+      radial-gradient(700px 380px at 4% 108%, rgba(20,184,166,.16), transparent 60%),
+      linear-gradient(160deg,#0a1120 0%,#0d1830 58%,#0a1426 100%);
+      color:var(--dark-text);padding:56px 48px 44px;border:1px solid #1b2740}
+  .hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+      background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+      background-size:46px 46px;
+      -webkit-mask-image:radial-gradient(120% 90% at 70% 0%,#000 20%,transparent 72%);
+      mask-image:radial-gradient(120% 90% at 70% 0%,#000 20%,transparent 72%)}
+  .hero>*{position:relative}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8fb0ff;margin:0 0 16px}
+  h1{font-size:56px;line-height:1.02;letter-spacing:-.035em;margin:0 0 10px;color:#fff;font-weight:700}
+  .role{font-size:17px;color:#c3d2ea;margin:0 0 22px}
+  .hero p.intro{font-size:16.5px;line-height:1.68;color:#aebdd6;margin:0;max-width:70ch}
+  .hero .rule{height:1px;background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0));margin:30px 0 24px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .stat .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dark-muted);margin:0 0 6px}
+  .stat .v{font-size:14.5px;color:#e6edf9;line-height:1.45;margin:0}
+
+  /* sections */
+  main{padding:10px 0 0}
+  .sec{display:grid;grid-template-columns:196px 1fr;gap:36px;padding:44px 0;border-top:1px solid var(--line)}
+  .sec:first-of-type{border-top:0}
+  .side .num{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);margin:0 0 6px}
+  .side .kind{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
+  .side .kind.plain{letter-spacing:.14em;font-family:var(--mono);font-size:11.5px}
+  .body h2{font-size:29px;line-height:1.15;letter-spacing:-.025em;color:var(--ink);margin:0 0 14px;font-weight:700}
+  .body p{margin:0 0 16px;font-size:16.5px}
+  .body ul{margin:0 0 20px;padding:0;list-style:none}
+  .body ul li{position:relative;padding-left:20px;margin:0 0 9px;font-size:15.5px;color:var(--body)}
+  .body ul li:before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:2px;background:var(--accent);opacity:.65}
+  .body ol{margin:0;padding:0;list-style:none;counter-reset:m}
+  .body ol li{counter-increment:m;position:relative;padding-left:44px;margin:0 0 14px;font-size:15.5px}
+  .body ol li:before{content:counter(m,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:500}
+  figure{margin:22px 0 0}
+  .shots{display:grid;gap:14px}
+  .shots.two{grid-template-columns:1fr 1fr}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(10,17,32,.05),0 10px 24px -14px rgba(10,17,32,.25)}
+  .shot img{display:block;width:100%;height:auto}
+  figcaption{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:11px 18px;border-radius:11px;background:var(--ink);color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;transition:transform .12s ease, box-shadow .12s ease}
+  .cta:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(10,17,32,.6)}
+  .cta .arrow{font-family:var(--mono);font-size:14px;opacity:.85}
+  .cta.ghost{background:var(--accent-soft);color:#1d4ed8}
+  .cta.ghost:hover{box-shadow:none}
+
+  /* footer */
+  footer{margin:26px 0 60px;border-top:1px solid var(--line);padding-top:26px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-end}
+  footer .name{font-weight:700;color:var(--ink);font-size:15px;letter-spacing:-.01em}
+  footer .contact{font-size:14px;color:var(--muted)}
+  footer .contact a{text-decoration:none;border-bottom:1px solid var(--line)}
+  footer .contact a:hover{border-bottom-color:var(--accent);color:var(--ink)}
+  footer .note{flex-basis:100%;font-size:12.5px;color:#8b95a5;font-family:var(--mono);letter-spacing:.02em}
+
+  @media (max-width:860px){
+    .sec{grid-template-columns:1fr;gap:14px;padding:34px 0}
+    .side{display:flex;align-items:baseline;gap:12px}
+    .side .num{margin:0}
+    h1{font-size:40px}
+    .hero{padding:38px 26px 32px;border-radius:18px}
+    .stats{grid-template-columns:1fr 1fr;gap:18px}
+    .top .meta{display:none}
+  }
+  @media (max-width:560px){
+    h1{font-size:33px}
+    .role{font-size:15.5px}
+    .hero p.intro{font-size:15.5px}
+    .body h2{font-size:24px}
+    .body p{font-size:15.5px}
+    .shots.two{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+  }
+  @media print{
+    .top{display:none}.hero{background:#fff;color:#111;border-color:#ddd}.hero:before{display:none}
+    h1,.role,.hero p.intro{color:#111}.stat .k,.stat .v{color:#333}.sec{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="shell">
+    <div class="who">Daniel Haber <span>· Learning design</span></div>
+    <div class="meta">
+      <a href="mailto:danielhabergurman@gmail.com">danielhabergurman@gmail.com</a>
+      <span>+972 50-796-6551</span>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+  <header class="hero">
+    <p class="eyebrow">Learning design portfolio · 2026</p>
+    <h1>Daniel Haber</h1>
+    <p class="role">Training coordinator · Learning programs, materials and digital activities</p>
+    <p class="intro">I design and run professional development for Nitzanim, a technology-education program for teenagers in Israel's periphery that works with the IDF. My work covers the whole chain: needs analysis with the pedagogical team, lesson plans, presentation decks, participant materials, and the digital tools people use during a session. All of it is designed and delivered in Hebrew.</p>
+    <div class="rule"></div>
+    <div class="stats">
+      <div class="stat"><p class="k">Role</p><p class="v">Training coordinator, Nitzanim</p></div>
+      <div class="stat"><p class="k">Learners</p><p class="v">Guides, coordinators and regional managers</p></div>
+      <div class="stat"><p class="k">What I build</p><p class="v">Plans, decks, participant materials, digital activity pages</p></div>
+      <div class="stat"><p class="k">Language</p><p class="v">Hebrew</p></div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="sec">
+      <div class="side"><p class="num">01</p><p class="kind">Program design</p></div>
+      <div class="body">
+        <h2>Annual guides conference</h2>
+        <p>A full day of professional development for the program's guides: plenary lectures, two rounds of workshops across five studios, and an elective block. I designed the structure of the day, built the public schedule page, split about 90 guides into studios, and set up registration and an opening poll that participants join from their phones.</p>
+        <ul>
+          <li>Public schedule page with the day's times, venue, shuttle and catering details</li>
+          <li>Studio allocation for about 90 guides, with a door sign for each room</li>
+          <li>Registration form with a live summary by workshop and by region</li>
+          <li>Opening poll that participants join by scanning a code</li>
+        </ul>
+        <figure>
+          <div class="shots"><div class="shot"><img src="images/conf-hero.png" alt="The conference schedule page: date, venue, arrival time, shuttle and catering tiles"></div></div>
+          <figcaption>The public schedule page</figcaption>
+        </figure>
+        <a class="cta" href="conference-guides/">Open the schedule page <span class="arrow">→</span></a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="num">02</p><p class="kind">Workshop design</p></div>
+      <div class="body">
+        <h2>Differentiation in learning</h2>
+        <p>A 45-minute workshop for a mixed group of new and continuing guides at the conference. The plan moves from the program's graduate profile, through three axes of classroom differentiation, to six group cases drawn from real sessions, and ends with one personal commitment from each guide.</p>
+        <ul>
+          <li>45-minute plan with five timed stages</li>
+          <li>17-slide deck that follows the plan stage for stage</li>
+          <li>Six case cards, one per group, answered by the whole group</li>
+          <li>An interactive page for the closing task, opened from a code on the slide</li>
+        </ul>
+        <figure>
+          <div class="shots"><div class="shot"><img src="images/diff-title.png" alt="Title slide of the differentiation deck in the program's brand colours"></div></div>
+          <figcaption>The deck</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="num">03</p><p class="kind">Workshop design</p></div>
+      <div class="body">
+        <h2>Motivating trainees</h2>
+        <p>An 80-minute workshop built around four voices of motivation, so guides can name what actually moves a trainee and choose a response that fits. It grew out of a colleague's original plan: the program's theory and the Memorial Day reflection stayed, and everything else was rewritten to run in the room.</p>
+        <ul>
+          <li>80-minute plan that opens with a question to the room</li>
+          <li>12-slide deck in the program's brand colours, with a logo on the opening and closing slides</li>
+          <li>Four scenario cards kept in a separate deck, one card per page</li>
+          <li>Printable note cards for the group exercise</li>
+        </ul>
+        <figure>
+          <div class="shots"><div class="shot"><img src="images/mot-voices.png" alt="Deck slide presenting two of the four voices of motivation as cards"></div></div>
+          <figcaption>The deck</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="num">04</p><p class="kind">Leadership development</p></div>
+      <div class="body">
+        <h2>Working with school principals</h2>
+        <p>A 60-minute session for the program's regional managers, each of whom works with dozens of school principals. One manager simulates their hardest principal conversation in front of the room, and the group then works from a case built on real constraints before closing with a partnership model they can use that week.</p>
+        <ul>
+          <li>60-minute plan and a 14-slide deck, matched slide for slide</li>
+          <li>One live simulation, with the whole group as observers</li>
+          <li>Case written from a real situation rather than a hypothetical</li>
+          <li>An interactive activity page managers open on their phones during the session</li>
+          <li>Revised line by line against the pedagogical lead's written comments</li>
+        </ul>
+        <figure>
+          <div class="shots"><div class="shot"><img src="images/principals-title.png" alt="Title slide of the principals workshop deck"></div></div>
+          <figcaption>The deck</figcaption>
+        </figure>
+        <a class="cta ghost" href="activities/situational-leadership.html">Open the activity page (Hebrew) <span class="arrow">→</span></a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="num">05</p><p class="kind">Multi-audience adaptation</p></div>
+      <div class="body">
+        <h2>Managing and preventing dropout</h2>
+        <p>One body of content, two audiences. The managers' version is written in plain Hebrew for a room of regional managers; the coordinators' version keeps the original document's format and uses feminine address. Each version has its own plan, its own deck, and a worksheet page that participants fill in during the session.</p>
+        <ul>
+          <li>Managers' version: individual work and a group share, with no pair work</li>
+          <li>Coordinators' version: same content, original format preserved</li>
+          <li>A deck and an interactive worksheet for each audience</li>
+        </ul>
+        <figure>
+          <div class="shots"><div class="shot"><img src="images/dropout-title.png" alt="Title slide of the dropout management deck for the southern district"></div></div>
+          <figcaption>The deck</figcaption>
+        </figure>
+        <a class="cta ghost" href="activities/dropout-review.html">Open the worksheet (Hebrew) <span class="arrow">→</span></a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="num">06</p><p class="kind">Onboarding</p></div>
+      <div class="body">
+        <h2>Opening session for new trainees</h2>
+        <p>A 90-minute opening for 40 new trainees in the Be'er Sheva PRO program: mixed teams, an independent challenge, a plenary presentation from every team, and a panel of older trainees. I wrote the plan and the challenge cards, and built a team page with a shared board that the teams fill in during the session.</p>
+        <ul>
+          <li>90-minute plan for 40 trainees in mixed teams</li>
+          <li>Team page with a shared board and printable challenge cards</li>
+          <li>14-slide deck for the room</li>
+        </ul>
+        <figure>
+          <div class="shots"><div class="shot"><img src="images/ba7-team.png" alt="The team page: a shared board where each team writes who they are and what happened in the mission"></div></div>
+          <figcaption>The team page</figcaption>
+        </figure>
+        <a class="cta" href="ba7-opening/">Open the team page <span class="arrow">→</span></a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="num">—</p><p class="kind plain">Method</p></div>
+      <div class="body">
+        <h2>How I work</h2>
+        <ol>
+          <li>Start from the room: who is in it, what they already know, and what they should be able to do when they leave.</li>
+          <li>Write the plan first, in stages with real timings, then build the deck so it follows the plan stage for stage.</li>
+          <li>Put the work in the participants' hands: case cards, worksheets, boards and pages they fill in themselves.</li>
+          <li>Keep every material in the program's own format and visual language, so a facilitator can pick it up and run it.</li>
+          <li>Iterate with the reviewer: each plan and deck goes through the pedagogical lead's comments, and every comment is answered in the file.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="num">—</p><p class="kind plain">Tools</p></div>
+      <div class="body">
+        <ul>
+          <li>Canva for decks and print materials</li>
+          <li>Google Docs and Sheets for plans, allocation and registration</li>
+          <li>Web pages on GitHub Pages for participant-facing sites</li>
+          <li>Codes on slides that open an activity page on a phone</li>
+          <li>Forms with a live summary sheet for registration</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>
+      <div class="name">Daniel Haber</div>
+      <div class="contact"><a href="mailto:danielhabergurman@gmail.com">danielhabergurman@gmail.com</a> · +972 50-796-6551</div>
+    </div>
+    <div class="note">Screenshots from Nitzanim programs, December 2026.</div>
+  </footer>
+</div>
+</body>
+</html>
